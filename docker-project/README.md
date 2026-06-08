@@ -1,7 +1,7 @@
 # Ubuntu Docker VM Project
 
 ## Информация о виртуальной машине
-\`\`\`
+```
  Static hostname: ubuntu-vm
        Icon name: computer-vm
          Chassis: vm
@@ -11,9 +11,9 @@
 Operating System: Ubuntu 22.04.5 LTS
           Kernel: Linux 5.15.0-119-generic
     Architecture: x86-64
-\`\`\`
+```
 
-\`\`\`
+```
 1: lo: <LOOPBACK,UP,LOWER_UP> mtu 65536 qdisc noqueue state UNKNOWN group default qlen 1000
     link/loopback 00:00:00:00:00:00 brd 00:00:00:00:00:00
     inet 127.0.0.1/8 scope host lo
@@ -50,10 +50,10 @@ Operating System: Ubuntu 22.04.5 LTS
     link/ether 3e:e3:d1:6d:70:0a brd ff:ff:ff:ff:ff:ff link-netnsid 2
     inet6 fe80::3ce3:d1ff:fe6d:700a/64 scope link
        valid_lft forever preferred_lft forever
-\`\`\`
+```
 
 ## Firewall
-\`\`\`
+```
 sudo ufw status
 
 Status: active
@@ -64,51 +64,51 @@ To                         Action      From
 80/tcp                     ALLOW       Anywhere
 22/tcp (v6)                ALLOW       Anywhere (v6)
 80/tcp (v6)                ALLOW       Anywhere (v6)
-\`\`\`
+```
 
 ## Доступ по SSH
-\`\`\`
+```
 ssh -p 2222 student@localhost
-\`\`\`
+```
 
 ## Версии Docker
-\`\`\`
+```
 Docker version 29.1.3, build 29.1.3-0ubuntu3~22.04.2
 Docker Compose version 2.40.3+ds1-0ubuntu1~22.04.1
-\`\`\`
+```
 
 ## Запуск проекта
-\`\`\`bash
+```
 cd ~/docker-project
 docker compose up -d
-\`\`\`
+```
 
 ## Статус контейнеров
-\`\`\`
+```
 NAME          IMAGE                COMMAND                  SERVICE   CREATED             STATUS                       PORTS
 nginx-proxy   nginx:alpine         "/docker-entrypoint.…"   nginx     About an hour ago   Up About an hour             0.0.0.0:80->80/tcp, [::]:80->80/tcp
 postgres-db   postgres:15-alpine   "docker-entrypoint.s…"   db        About an hour ago   Up About an hour (healthy)   5432/tcp
 whoami-app    traefik/whoami       "/whoami"                app       About an hour ago   Up About an hour             80/tcp
-\`\`\`
+```
 
 ## Проверка доступности
-\`\`\`
+```
 HTTP/1.1 200 OK
 Server: nginx/1.31.1
 Date: Mon, 08 Jun 2026 22:01:05 GMT
 Content-Type: text/plain; charset=utf-8
 Content-Length: 186
 Connection: keep-alive
-\`\`\`
+```
 
 ## Проверка персистентности БД
-\`\`\`bash
-# Создание тестовой таблицы
+```
+#Создание тестовой таблицы
 docker exec -it postgres-db psql -U student -d mydatabase -c "CREATE TABLE test (id int);"
 
 CREATE TABLE
 
-# Перезапуск
+#Перезапуск
 docker compose restart
 
 [+] Restarting 3/3
@@ -116,7 +116,7 @@ docker compose restart
  ✔ Container nginx-proxy  Started                                                                                  3.1s
  ✔ Container whoami-app   Started  
 
-# Проверка сохранения данных
+#Проверка сохранения данных
 docker exec -it postgres-db psql -U student -d mydatabase -c "\dt"
 
             List of relations
@@ -125,7 +125,9 @@ docker exec -it postgres-db psql -U student -d mydatabase -c "\dt"
  public | test         | table | student
  public | test_persist | table | student
 (2 rows)
-\`\`\`
+```
 
 ## Доступ из браузера
+```
 http://localhost:8080
+```
